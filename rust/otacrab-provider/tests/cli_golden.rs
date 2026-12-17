@@ -12,25 +12,11 @@ fn help_matches_golden() {
 }
 
 #[test]
-fn no_image_source_is_an_error() {
+fn missing_filepath_is_an_error() {
     let out = Command::new(BIN).output().unwrap();
     assert!(!out.status.success());
     let stderr = String::from_utf8(out.stderr).unwrap();
     assert!(stderr.contains("required"), "unexpected stderr: {stderr}");
-}
-
-#[test]
-fn filepath_and_image_list_conflict() {
-    let out = Command::new(BIN)
-        .args(["-f", "a.ota", "-o", "list.json"])
-        .output()
-        .unwrap();
-    assert!(!out.status.success());
-    let stderr = String::from_utf8(out.stderr).unwrap();
-    assert!(
-        stderr.contains("cannot be used with"),
-        "unexpected stderr: {stderr}"
-    );
 }
 
 #[test]

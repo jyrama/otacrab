@@ -2,7 +2,7 @@ Native Rust Matter OTA Software Update Provider.
 
 CLI-compatible with the Linux chip-ota-provider-app example from the Matter SDK (examples/ota-provider-app/linux).
 
-Usage: otacrab-provider [OPTIONS] <--filepath <FILE>|--ota-image-list <FILE>>
+Usage: otacrab-provider [OPTIONS] --filepath <FILE>
 
 Options:
   -a, --apply-update-action <ACTION>
@@ -18,9 +18,6 @@ Options:
 
   -i, --image-uri <URI>
           Value for the `ImageURI` field in the `QueryImageResponse`
-
-  -o, --ota-image-list <FILE>
-          Path to a file containing a list of OTA images (JSON)
 
   -p, --delayed-apply-action-time-sec <SECONDS>
           Value for the `DelayedActionTime` field in the first `ApplyUpdateResponse`

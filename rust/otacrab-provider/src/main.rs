@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use clap::{ArgGroup, Parser, ValueEnum};
+use clap::{Parser, ValueEnum};
 
 #[derive(Clone, Debug, Eq, PartialEq, ValueEnum)]
 enum ApplyUpdateAction {
@@ -37,12 +37,7 @@ enum UserConsentState {
 /// CLI-compatible with the Linux chip-ota-provider-app example from the
 /// Matter SDK (examples/ota-provider-app/linux).
 #[derive(Debug, Parser)]
-#[command(
-    name = "otacrab-provider",
-    version,
-    about,
-    group(ArgGroup::new("image").args(["filepath", "ota_image_list"]).required(true))
-)]
+#[command(name = "otacrab-provider", version, about)]
 struct Args {
     /// Value for the `Action` field in the first `ApplyUpdateResponse`.
     /// For all subsequent responses, proceed is used.
@@ -54,16 +49,12 @@ struct Args {
     user_consent_needed: bool,
 
     /// Path to a file containing an OTA image.
-    #[arg(short = 'f', long, value_name = "FILE")]
-    filepath: Option<PathBuf>,
+    #[arg(short = 'f', long, value_name = "FILE", required = true)]
+    filepath: PathBuf,
 
     /// Value for the `ImageURI` field in the `QueryImageResponse`.
     #[arg(short = 'i', long, value_name = "URI")]
     image_uri: Option<String>,
-
-    /// Path to a file containing a list of OTA images (JSON).
-    #[arg(short = 'o', long, value_name = "FILE")]
-    ota_image_list: Option<PathBuf>,
 
     /// Value for the `DelayedActionTime` field in the first `ApplyUpdateResponse`.
     #[arg(short = 'p', long, value_name = "SECONDS")]

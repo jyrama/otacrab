@@ -10,13 +10,18 @@ The C++ SDK build is untouched; this workspace is additive.
 
 ## Layout
 
--   `otacrab-provider/` — the provider binary, CLI-compatible with
-    `chip-ota-provider-app` (same flags: `-f/-o/-q/-a/-c/-i/-p/-t/-u/-x/-y/-P`).
+-   `otacrab-provider/` — the provider binary, CLI-compatible with the
+    `chip-ota-provider-app` subprocess interface used by python-matter-server
+    (`--passcode/--discriminator/--secured-device-port/--KVS/--filepath`) plus
+    the OTA test flags `-q/-a/-c/-i/-p/-t/-u/-x/-y/-P`. The `-o` image-list mode
+    of the C++ tool is intentionally not implemented: the matter server only
+    ever passes `--filepath`.
 
 ## Milestones
 
 -   M0 (this scaffold): workspace, clap CLI, golden `--help` test, CI.
--   M1: OTA image header parse/validate (spec §11.21.1) + `--otaImageList` JSON.
+-   M1: OTA image header handling (rs-matter `OtaImageHeader`) + single-file
+    serving.
 -   M2: provider state machine on rs-matter `OtaImagesRegistry`/`OtaImages`.
 -   M3: BDX serving via rs-matter `OtaBdxHandler`; integration test against
     rs-matter's `ota_requestor` example.
