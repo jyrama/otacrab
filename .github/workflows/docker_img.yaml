@@ -305,7 +305,6 @@ jobs:
                     - "-ameba"
                     - "-asr"
                     - "-bouffalolab"
-                    - "-doxygen"
                     - "-efr32"
                     - "-esp32"
                     - "-infineon"
