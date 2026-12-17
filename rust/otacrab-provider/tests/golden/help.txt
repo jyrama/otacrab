@@ -1,0 +1,65 @@
+Native Rust Matter OTA Software Update Provider.
+
+CLI-compatible with the Linux chip-ota-provider-app example from the Matter SDK (examples/ota-provider-app/linux).
+
+Usage: otacrab-provider [OPTIONS] --filepath <FILE>
+
+Options:
+  -a, --apply-update-action <ACTION>
+          Value for the `Action` field in the first `ApplyUpdateResponse`. For all subsequent responses, proceed is used
+          
+          [possible values: proceed, awaitNextAction, discontinue]
+
+  -c, --user-consent-needed
+          If supplied, `UserConsentNeeded` in the `QueryImageResponse` is true
+
+  -f, --filepath <FILE>
+          Path to a file containing an OTA image
+
+  -i, --image-uri <URI>
+          Value for the `ImageURI` field in the `QueryImageResponse`
+
+  -p, --delayed-apply-action-time-sec <SECONDS>
+          Value for the `DelayedActionTime` field in the first `ApplyUpdateResponse`
+
+  -q, --query-image-status <STATUS>
+          Value for the `Status` field in the first `QueryImageResponse`
+          
+          [possible values: updateAvailable, busy, updateNotAvailable]
+
+  -t, --delayed-query-action-time-sec <TIME>
+          Value for the `DelayedActionTime` field in the first `QueryImageResponse`
+
+  -u, --user-consent-state <STATE>
+          The user consent state for the first `QueryImageResponse`
+          
+          [possible values: granted, denied, deferred]
+
+  -x, --ignore-query-image <COUNT>
+          Number of times to ignore the `QueryImage` command without responding
+
+  -y, --ignore-apply-update <COUNT>
+          Number of times to ignore the `ApplyUpdate` request without responding
+
+  -P, --poll-interval <MS>
+          Poll interval for the BDX transfer, in milliseconds
+
+      --passcode <PASSCODE>
+          Standard Matter device args, accepted for subprocess compatibility with python-matter-server, which invokes the provider as `chip-ota-provider-app --passcode P --discriminator D --secured-device-port 0 --KVS PATH --filepath FILE`.
+          
+          Setup passcode of the ephemeral provider node.
+
+      --discriminator <DISCRIMINATOR>
+          Long discriminator of the ephemeral provider node
+
+      --secured-device-port <PORT>
+          Secured device port (0 = ephemeral)
+
+      --KVS <PATH>
+          Path to the key-value store file
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
