@@ -1,0 +1,11 @@
+[package]
+name = "otacrab-provider"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Native Rust Matter OTA Software Update Provider, CLI-compatible with chip-ota-provider-app"
+
+[dependencies]
+clap.workspace = true

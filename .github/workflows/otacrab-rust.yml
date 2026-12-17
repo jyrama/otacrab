@@ -1,0 +1,21 @@
+name: otacrab-rust
+
+on:
+  push:
+    branches: [master]
+    paths: ["rust/**", ".github/workflows/otacrab-rust.yml"]
+  pull_request:
+    paths: ["rust/**", ".github/workflows/otacrab-rust.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Format check
+        run: cargo fmt --manifest-path rust/Cargo.toml --check
+      - name: Clippy
+        run: cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings -W clippy::pedantic -W clippy::nursery
+      - name: Test
+        run: cargo test --manifest-path rust/Cargo.toml --workspace
